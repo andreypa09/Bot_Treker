@@ -15,3 +15,17 @@ async def start_kb():
     )
 
     return keyboards
+
+async def delete_kb(data):
+    list_btns = []
+    for keys, values in data.items():
+        btn = InlineKeyboardButton(
+            text = values,
+            callback_data = keys
+        )
+        list_btns.append([btn])
+    keyboards = InlineKeyboardMarkup(
+        inline_keyboard=list_btns
+    )
+
+    return keyboards
